@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrachBarber - أيوب كراش | حلاق ماهر</title>
+    <style>
+        :root {
+            --primary: #1a472a;
+            --secondary: #d4af37;
+            --accent: #8b4513;
+            --light: #f5f5f5;
+            --dark: #2c2c2c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* الخلفية مع صورة صالون حلاقة */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: -1;
+        }
+        
+        /* الشريط العلوي */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .logo span {
+            font-size: 1rem;
+            color: white;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        /* قسم البطل */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e6c12e;
+            transform: translateY(-3px);
+        }
+        
+        /* قسم الخدمات */
+        .services {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            font-size: 2.5rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .service-card-content {
+            padding: 20px;
+        }
+        
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* قسم الحجز */
+        .booking {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .booking-message {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            border-right: 5px solid #4caf50;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        /* لعبة الشمس والظلام */
+        .game-section {
+            padding: 80px 0;
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+        }
+        
+        .game-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .game-btn {
+            background-color: var(--secondary);
+            color: var(--dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .game-btn:hover {
+            background-color: #e6c12e;
+        }
+        
+        .game-scene {
+            width: 100%;
+            height: 300px;
+            background-color: #87CEEB;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+            transition: background-color 1s;
+        }
+        
+        .sun {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background-color: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 50px #FFA500;
+            transition: all 1s;
+        }
+        
+        .moon {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 70px;
+            background-color: #E6E6FA;
+            border-radius: 50%;
+            box-shadow: 0 0 30px #FFF;
+            opacity: 0;
+            transition: all 1s;
+        }
+        
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        /* قسم التواصل */
+        .contact {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-left: 10px;
+            color: var(--secondary);
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #ddd;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية صالون الحلاقة -->
+    <div class="background-overlay"></div>
+    
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>GrachBarber</h1>
+                    <span>أيوب كراش - حلاق ماهر</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#services">الخدمات</a></li>
+                        <li><a href="#booking">الحجز</a></li>
+                        <li><a href="#game">اللعبة</a></li>
+                        <li><a href="#contact">التواصل</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>GrachBarber - أيوب كراش</h2>
+            <p>حلاق محترف يقدم أفضل خدمات العناية بالشعر واللحية بأحدث التقنيات والأساليب. خبرة واسعة في أحدث صيحات قصات الشعر.</p>
+            <p>Professional barber offering top-notch hair and beard care services with the latest techniques and styles. Extensive experience in the latest hair trends.</p>
+            <a href="#booking" class="btn">احجز موعدك الآن - Book Now</a>
+        </div>
+    </section>
+    
+    <!-- قسم الخدمات -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا - Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-card-content">
+                        <h3>قصات الشعر الحديثة - Modern Haircuts</h3>
+                        <p>أحدث قصات الشعر العالمية والكلاسيكية المناسبة لجميع الأذواق والأعمار.</p>
+                        <p>Latest global and classic haircuts suitable for all tastes and ages.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-content">
+                        <h3>تزيين اللحية - Beard Styling</h3>
+                        <p>تشذيب وتصفيف اللحية بأحدث الطرق والأدوات للحصول على مظهر أنيق.</p>
+                        <p>Trimming and styling beards with the latest methods and tools for a neat appearance.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-content">
+                        <h3>علاجات الشعر - Hair Treatments</h3>
+                        <p>علاجات متخصصة للعناية بالشعر وترطيبه وتغذيته باستخدام أفضل المنتجات.</p>
+                        <p>Specialized treatments for hair care, moisturizing and nourishing using the best products.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الحجز -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <h2 class="section-title">حجز موعد - Book an Appointment</h2>
+            <div class="booking-container">
+                <div class="booking-message" id="bookingMessage">العز عشيري - Honoring Our Customers</div>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل - Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف - Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">التاريخ - Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">الوقت - Time</label>
+                        <select id="time" required>
+                            <option value="">اختر الوقت - Select Time</option>
+                            <option value="09:00">9:00 صباحاً - 9:00 AM</option>
+                            <option value="10:00">10:00 صباحاً - 10:00 AM</option>
+                            <option value="11:00">11:00 صباحاً - 11:00 AM</option>
+                            <option value="12:00">12:00 ظهراً - 12:00 PM</option>
+                            <option value="13:00">1:00 مساءً - 1:00 PM</option>
+                            <option value="14:00">2:00 مساءً - 2:00 PM</option>
+                            <option value="15:00">3:00 مساءً - 3:00 PM</option>
+                            <option value="16:00">4:00 مساءً - 4:00 PM</option>
+                            <option value="17:00">5:00 مساءً - 5:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">نوع الخدمة - Service Type</label>
+                        <select id="service" required>
+                            <option value="">اختر الخدمة - Select Service</option>
+                            <option value="haircut">قص الشعر - Haircut</option>
+                            <option value="beard">تشذيب اللحية - Beard Trim</option>
+                            <option value="both">قص الشعر وتشذيب اللحية - Haircut & Beard</option>
+                            <option value="treatment">علاج الشعر - Hair Treatment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">ملاحظات إضافية - Additional Notes</label>
+                        <textarea id="notes" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn">تأكيد الحجز - Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- لعبة الشمس والظلام -->
+    <section class="game-section" id="game">
+        <div class="container">
+            <h2 class="section-title">التحكم بالشمس والظلام - Control Sun & Darkness</h2>
+            <div class="game-container">
+                <p>العب مع الشمس والقمر للتحكم بالنهار والليل - Play with the sun and moon to control day and night</p>
+                <div class="game-controls">
+                    <button class="game-btn" id="dayBtn">نهار - Day</button>
+                    <button class="game-btn" id="nightBtn">ليل - Night</button>
+                    <button class="game-btn" id="toggleBtn">تبديل - Toggle</button>
+                </div>
+                <div class="game-scene" id="gameScene">
+                    <div class="sun" id="sun"></div>
+                    <div class="moon" id="moon"></div>
+                    <div class="stars" id="stars"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم التواصل -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا - Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>معلومات التواصل - Contact Information</h3>
+                    <p><i>📍</i> العنوان: شارع الحلاقة، المدينة - Address: Barber Street, City</p>
+                    <p><i>📞</i> الهاتف: +212 123 456 789 - Phone: +212 123 456 789</p>
+                    <p><i>✉️</i> البريد الإلكتروني: info@grachbarber.com - Email: info@grachbarber.com</p>
+                    <p><i>🕒</i> أوقات العمل: 9 صباحاً - 6 مساءً - Working Hours: 9 AM - 6 PM</p>
+                </div>
+                <div class="contact-info">
+                    <h3>وسائل التواصل الاجتماعي - Social Media</h3>
+                    <p><i>📘</i> فيسبوك - Facebook: GrachBarber</p>
+                    <p><i>📷</i> إنستغرام - Instagram: @GrachBarber</p>
+                    <p><i>🐦</i> تويتر - Twitter: @GrachBarber</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GrachBarber</h3>
+                    <p>أيوب كراش - حلاق محترف مع سنوات من الخبرة في أحدث صيحات قصات الشعر وتصفيف اللحية.</p>
+                    <p>Ayub Krash - Professional barber with years of experience in the latest hair trends and beard styling.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة - Quick Links</h3>
+                    <a href="#home">الرئيسية - Home</a>
+                    <a href="#services">الخدمات - Services</a>
+                    <a href="#booking">الحجز - Booking</a>
+                    <a href="#contact">التواصل - Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>اللغات - Languages</h3>
+                    <p>العربية - Arabic</p>
+                    <p>الإنجليزية - English</p>
+                    <p>الفرنسية - French</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 GrachBarber - أيوب كراش. جميع الحقوق محفوظة.</p>
+                <p>© 2023 GrachBarber - Ayub Krash. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // لعبة الشمس والظلام
+        const dayBtn = document.getElementById('dayBtn');
+        const nightBtn = document.getElementById('nightBtn');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const gameScene = document.getElementById('gameScene');
+        const sun = document.getElementById('sun');
+        const moon = document.getElementById('moon');
+        const stars = document.getElementById('stars');
+        
+        // إنشاء النجوم
+        function createStars() {
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                stars.appendChild(star);
+            }
+        }
+        
+        createStars();
+        
+        dayBtn.addEventListener('click', function() {
+            gameScene.style.backgroundColor = '#87CEEB';
+            sun.style.opacity = '1';
+            moon.style.opacity = '0';
+            stars.style.opacity = '0';
+        });
+        
+        nightBtn.addEventListener('click', function() {
+            gameScene.style.backgroundColor = '#0f1a2a';
+            sun.style.opacity = '0';
+            moon.style.opacity = '1';
+            stars.style.opacity = '1';
+        });
+        
+        let isDay = true;
+        toggleBtn.addEventListener('click', function() {
+            if (isDay) {
+                gameScene.style.backgroundColor = '#0f1a2a';
+                sun.style.opacity = '0';
+                moon.style.opacity = '1';
+                stars.style.opacity = '1';
+            } else {
+                gameScene.style.backgroundColor = '#87CEEB';
+                sun.style.opacity = '1';
+                moon.style.opacity = '0';
+                stars.style.opacity = '0';
+            }
+            isDay = !isDay;
+        });
+        
+        // نموذج الحجز
+        const bookingForm = document.getElementById('bookingForm');
+        const bookingMessage = document.getElementById('bookingMessage');
+        
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // رسالة تأكيد الحجز
+            bookingMessage.textContent = 'شكراً لحجزك! العز عشيري - Thank you for your booking! Honoring Our Customers';
+            bookingMessage.style.backgroundColor = '#e8f5e9';
+            bookingMessage.style.color = '#2e7d32';
+            
+            // إعادة تعيين النموذج
+            bookingForm.reset();
+            
+            // إخفاء الرسالة بعد 5 ثواني
+            setTimeout(() => {
+                bookingMessage.textContent = 'العز عشيري - Honoring Our Customers';
+                bookingMessage.style.backgroundColor = '#e8f5e9';
+                bookingMessage.style.color = '#2e7d32';
+            }, 5000);
+        });
+        
+        // تأثيرات التمرير السلس للروابط
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
